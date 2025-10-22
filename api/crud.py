@@ -50,5 +50,11 @@ def update_habit(session:Session, habit_id:int, habit_in:HabitUpdate, owner_id:i
     session.refresh(habit)
     return habit
 
-
+def delete_habit(session:Session, habit_id:int, owner_id)->bool:
+    habit = session.get(Habit, habit_id)
+    if not habit or habit.owner_id != owner_id:
+        return False
+    session.delete(habit)
+    session.commit()
+    return True
 
