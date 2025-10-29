@@ -14,6 +14,15 @@ def get_user_by_username(session:Session, user_in:UserCreate) -> Optional[User]:
     session.refresh(user) # atualiza
     return user
 
+def create_user(session:Session, user_in:UserCreate) -> User:
+    hashed = pwd_context.hash(user_in.password)
+    db_user = User(username=user_in.username, hashed_password=hashed)
+    session.add(db_user)
+    session.commit()
+    session.refresh(db_user)
+    return db_user
+
+
 def verify_passowrd(plain_password:str, hashed_password:str) -> bool:
     return pwd_context.verify(plain_password, hashed_password)
 
